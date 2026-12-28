@@ -1,5 +1,10 @@
-// Use relative /api path in dev (proxied by Vite) or VITE_API_BASE_URL in production
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+// Use relative /api path in dev/proxy or VITE_API_BASE_URL in production (auto-adds https:// if omitted)
+const rawApiBase = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+const API_BASE = rawApiBase
+  ? /^https?:\/\//i.test(rawApiBase)
+    ? rawApiBase
+    : `https://${rawApiBase}`
+  : '';
 
 export const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 export const ALLOWED_RESUME_EXTS = ['.pdf', '.doc', '.docx'];

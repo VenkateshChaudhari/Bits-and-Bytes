@@ -1,3 +1,4 @@
+import fs from 'node:fs/promises';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -76,6 +77,23 @@ app.use((err, req, res, next) => {
   console.error('Server error:', err);
   return res.status(500).json({ error: 'An unexpected server error occurred.' });
 });
+
+async function ensureSchema() {
+  if (!process.env.DATABASE_URL) {
+    console.warn('Warning: DATABASE_URL is not set; skipping schema initialization.');
+    return;
+  }
+  try {
+    const schemaUrl = new URL('./schema.sql', import.meta.url);
+    const sql = await fs.readFile(schemaUrl, 'utf8');
+    await pool.query(sql);
+    console.log('Database schema verified/initialized.');
+  } catch (err) {
+    console.error('Failed to initialize database schema:', err.message);
+  }
+}
+
+await ensureSchema();
 
 const server = app.listen(PORT, HOST, () => {
   console.log(`Bits and Bytes API running on http://${HOST}:${PORT}`);
