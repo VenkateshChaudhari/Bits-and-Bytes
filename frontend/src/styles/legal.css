@@ -1,0 +1,39 @@
+.bb-legal-body {
+  background: radial-gradient(circle at 12% 8%, rgba(15, 118, 110, 0.09), transparent 42%), var(--bb-bg);
+}
+
+/* Sticky Table of Contents on Desktop */
+@media (min-width: 992px) {
+  .bb-legal-toc {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.bb-toc-link {
+  color: var(--bb-muted);
+  border-radius: 0.65rem;
+  padding: 0.5rem 0.75rem;
+  font-weight: 500;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.bb-toc-link:hover {
+  background: var(--bb-primary-soft);
+  color: var(--bb-primary-dark);
+  transform: translateX(3px);
+}
+
+/* Smooth scroll offset so sticky navbar doesn't cover section headings */
+main section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Clean spacing for lists inside policy sections */
+main section ul li {
+  margin-bottom: 0.4rem;
+}
+
+main section ul li:last-child {
+  margin-bottom: 0;
+}

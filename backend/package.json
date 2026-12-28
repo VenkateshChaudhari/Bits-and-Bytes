@@ -1,0 +1,23 @@
+{
+  "name": "bits-and-bytes-backend",
+  "version": "1.0.0",
+  "description": "Express + PostgreSQL backend for Bits and Bytes Services inquiry forms",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node scripts/initDb.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "multer": "^2.5.0",
+    "pg": "^8.13.3"
+  }
+}

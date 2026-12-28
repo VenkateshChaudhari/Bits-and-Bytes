@@ -1,0 +1,28 @@
+/* Navbar */
+.bb-navbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--bb-border);
+  box-shadow: 0 2px 12px -8px rgba(15, 41, 42, 0.14);
+}
+.bb-logo-box { width: 44px; height: 44px; border-radius: 10px; background: #fff; border: 1px solid var(--bb-border); padding: 2px; }
+.bb-navbar .nav-link { color: var(--bb-text); font-weight: 500; }
+.bb-navbar .nav-link:hover, .bb-navbar .nav-link.active { color: var(--bb-accent); }
+#servicesToggleBtn .bi-chevron-down { font-size: 0.72rem; transition: transform 0.2s ease; }
+#servicesToggleBtn[aria-expanded="true"] .bi-chevron-down { transform: rotate(180deg); }
+
+/* MegaMenu */
+.bb-megamenu { position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-8px); width: min(820px, 94vw); background: #fff; border: 1px solid var(--bb-border); border-radius: 1rem; box-shadow: 0 24px 52px -18px rgba(15,41,42,0.22); padding: 1.35rem; z-index: 1050; opacity: 0; visibility: hidden; transition: all 0.18s ease; }
+.bb-megamenu.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.bb-mega-col-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding-left: 0.6rem; margin-bottom: 0.6rem; }
+.bb-mega-item { display: block; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 0.65rem; padding: 0.5rem 0.65rem; }
+.bb-mega-item:hover { background: var(--bb-primary-soft); }
+
+/* Hero */
+.bb-hero { position: relative; overflow: hidden; background-color: #fff; border-bottom: 1px solid var(--bb-border); }
+.bb-hero-bg { position: absolute; inset: -4px; background: url("/image/img1.png") right center / cover no-repeat; filter: blur(1px); transform: scale(1.01); opacity: 0.72; pointer-events: none; z-index: 0; }
+.bb-hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(240,253,250,0.84) 52%, rgba(255,251,235,0.25) 100%); pointer-events: none; z-index: 1; }
+.bb-hero > .container-xl { position: relative; z-index: 2; }
+.bb-trust-strip { background: #fff; border: 1px solid var(--bb-border); border-radius: 1rem; box-shadow: 0 10px 28px -18px rgba(15,41,42,0.22); }
+.bb-stat-divider { border-left: 1px solid var(--bb-border); }
+@media (max-width: 767.98px) { .bb-stat-divider-first { border-left: 0; } }

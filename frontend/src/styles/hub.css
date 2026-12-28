@@ -1,0 +1,51 @@
+/* Tabs & Hub Shell */
+.bb-hub-tabs { display: inline-flex; gap: 0.45rem; padding: 0.35rem; border-radius: 999px; background: #fff; border: 1px solid var(--bb-border); }
+.bb-hub-tab { border: 0; background: transparent; color: var(--bb-muted); font-weight: 600; font-size: 0.88rem; padding: 0.5rem 1.2rem; border-radius: 999px; transition: all 0.18s ease; }
+.bb-tab-contact.active { background: var(--ct-btn); color: #fff; }
+.bb-tab-careers.active { background: var(--ca-btn); color: #fff; }
+
+.bb-hub-shell { border-radius: 1.5rem; overflow: hidden; }
+.text-white-80 { color: rgba(255, 255, 255, 0.84); }
+.text-white-90 { color: rgba(255, 255, 255, 0.95); }
+
+/* CONTACT FORM THEME (Emerald Teal + Mint) */
+.bb-contact-shell { border: 1px solid var(--ct-border); box-shadow: 0 24px 56px -28px rgba(6, 78, 59, 0.35); }
+.bb-contact-sidebar { background: var(--ct-side); color: #fff; }
+.bb-contact-eyebrow { font-family: var(--bs-font-monospace); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; color: var(--ct-accent); display: inline-flex; align-items: center; gap: 0.5rem; }
+.bb-contact-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ct-accent); }
+.bb-contact-accent { color: var(--ct-accent); }
+.bb-contact-accent-text { color: var(--ct-btn); }
+.bb-contact-label { font-family: var(--bs-font-monospace); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: var(--ct-accent); margin-bottom: 0.2rem; }
+.bb-contact-pane { background: var(--ct-pane); color: var(--bb-text); }
+.bb-contact-input { background-color: var(--ct-input); border-color: var(--ct-border); color: var(--bb-text); border-radius: 0.8rem; padding: 0.65rem 0.9rem; }
+.bb-contact-input:focus { background-color: #fff; color: var(--bb-text); border-color: var(--ct-btn); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18); }
+.bb-contact-submit { background: var(--ct-btn); border-color: var(--ct-btn); color: #fff; font-weight: 600; }
+.bb-contact-submit:hover { background: var(--ct-btn-hover); border-color: var(--ct-btn-hover); color: #fff; }
+
+/* CAREERS FORM THEME (Royal Plum + Gold) */
+.bb-careers-shell { border: 1px solid var(--ca-border); box-shadow: 0 24px 56px -28px rgba(66, 97, 249, 0.35); }
+.bb-careers-sidebar { background: var(--ca-side); color: #fff; }
+.bb-careers-eyebrow { font-family: var(--bs-font-monospace); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; color: var(--ca-accent); display: inline-flex; align-items: center; gap: 0.5rem; }
+.bb-careers-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ca-accent); }
+.bb-careers-accent { color: var(--ca-accent); }
+.bb-careers-perk { background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(252, 211, 77, 0.3); border-radius: 0.9rem; padding: 0.85rem 1rem; display: flex; align-items: center; gap: 0.85rem; }
+.bb-careers-perk-icon { width: 34px; height: 34px; border-radius: 0.65rem; background: rgba(252, 211, 77, 0.2); color: var(--ca-accent); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.bb-careers-pane { background: var(--ca-pane); color: var(--bb-text); }
+.bb-careers-input { background-color: var(--ca-input); border-color: var(--ca-border); color: var(--bb-text); border-radius: 0.8rem; padding: 0.65rem 0.9rem; }
+.bb-careers-input:focus { background-color: #fff; color: var(--bb-text); border-color: var(--ca-btn); box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.18); }
+.bb-careers-dropzone { border: 1.5px dashed var(--ca-btn); background: rgba(147, 51, 234, 0.05); border-radius: 0.95rem; padding: 1.15rem 1.25rem; display: flex; align-items: center; gap: 1rem; cursor: pointer; transition: all 0.18s ease; }
+.bb-careers-dropzone:hover, .bb-careers-dropzone.dragover { background: rgba(147, 51, 234, 0.12); border-color: var(--ca-accent); }
+.bb-careers-dropzone-icon { width: 42px; height: 42px; border-radius: 0.7rem; background: #fff; border: 1px solid var(--ca-border); color: var(--ca-btn); display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
+.bb-careers-submit { background: var(--ca-btn); border-color: var(--ca-btn); color: #fff; font-weight: 600; }
+.bb-careers-submit:hover { background: var(--ca-btn-hover); border-color: var(--ca-btn-hover); color: #fff; }
+
+/* Visually hidden off-screen honeypot field for spam bots */
+.bb-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
