@@ -1,7 +1,7 @@
-import { Router } from 'express';
-import rateLimit from 'express-rate-limit';
-import pool from '../db.js';
-import { notifyAdmin } from '../utils/mailer.js';
+import { Router } from "express";
+import rateLimit from "express-rate-limit";
+import pool from "../db.js";
+import { notifyAdmin } from "../utils/mailer.js";
 
 const router = Router();
 
@@ -12,16 +12,16 @@ const quoteLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: {
-    error: 'Too many quote requests from this IP. Please try again after 15 minutes.',
+    error:
+      "Too many quote requests from this IP. Please try again after 15 minutes.",
   },
 });
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const cleanText = (value) => (typeof value === 'string' ? value.trim() : '');
+const cleanText = (value) => (typeof value === "string" ? value.trim() : "");
 
-// POST /api/quotes — save a new client IT service quote / contact inquiry
-router.post('/', quoteLimiter, async (req, res, next) => {
+router.post("/", quoteLimiter, async (req, res, next) => {
   try {
     const body = req.body ?? {};
 
@@ -30,7 +30,7 @@ router.post('/', quoteLimiter, async (req, res, next) => {
       return res.status(201).json({
         success: true,
         id: null,
-        message: 'Thank you! Your inquiry has been received.',
+        message: "Thank you! Your inquiry has been received.",
       });
     }
 
@@ -38,33 +38,48 @@ router.post('/', quoteLimiter, async (req, res, next) => {
     const company = cleanText(body.company) || null;
     const email = cleanText(body.email);
     const phone = cleanText(body.phone) || null;
-    const service_interested = cleanText(body.service_interested) || 'General Inquiry';
+    const service_interested =
+      cleanText(body.service_interested) || "General Inquiry";
     const preferred_city = cleanText(body.preferred_city) || null;
     const message = cleanText(body.message) || null;
 
     if (!full_name) {
-      return res.status(400).json({ error: 'Full name is required.' });
+      return res.status(400).json({ error: "Full name is required." });
     }
     if (full_name.length > 120) {
-      return res.status(400).json({ error: 'Full name must be 120 characters or fewer.' });
+      return res
+        .status(400)
+        .json({ error: "Full name must be 120 characters or fewer." });
     }
     if (company && company.length > 150) {
-      return res.status(400).json({ error: 'Company name must be 150 characters or fewer.' });
+      return res
+        .status(400)
+        .json({ error: "Company name must be 150 characters or fewer." });
     }
     if (!email || !EMAIL_REGEX.test(email)) {
-      return res.status(400).json({ error: 'Please enter a valid work email address.' });
+      return res
+        .status(400)
+        .json({ error: "Please enter a valid work email address." });
     }
     if (email.length > 255) {
-      return res.status(400).json({ error: 'Email address must be 255 characters or fewer.' });
+      return res
+        .status(400)
+        .json({ error: "Email address must be 255 characters or fewer." });
     }
     if (phone && phone.length > 30) {
-      return res.status(400).json({ error: 'Phone number must be 30 characters or fewer.' });
+      return res
+        .status(400)
+        .json({ error: "Phone number must be 30 characters or fewer." });
     }
     if (service_interested.length > 120) {
-      return res.status(400).json({ error: 'Service selection must be 120 characters or fewer.' });
+      return res
+        .status(400)
+        .json({ error: "Service selection must be 120 characters or fewer." });
     }
     if (preferred_city && preferred_city.length > 100) {
-      return res.status(400).json({ error: 'Preferred city must be 100 characters or fewer.' });
+      return res
+        .status(400)
+        .json({ error: "Preferred city must be 100 characters or fewer." });
     }
 
     const result = await pool.query(
@@ -72,24 +87,41 @@ router.post('/', quoteLimiter, async (req, res, next) => {
          (full_name, company, email, phone, service_interested, preferred_city, message)
        VALUES ($1, $2, $3, $4, $5, $6, $7)
        RETURNING id`,
-      [full_name, company, email, phone, service_interested, preferred_city, message]
+      [
+        full_name,
+        company,
+        email,
+        phone,
+        service_interested,
+        preferred_city,
+        message,
+      ],
     );
 
     const createdId = result.rows[0].id;
 
     // Non-blocking admin email notification (never fails the HTTP 201 response)
     notifyAdmin({
-      type: 'quote',
+      type: "quote",
       id: createdId,
-      data: { full_name, company, email, phone, service_interested, preferred_city, message },
+      data: {
+        full_name,
+        company,
+        email,
+        phone,
+        service_interested,
+        preferred_city,
+        message,
+      },
     }).catch((err) => {
-      console.error('Unexpected mailer error:', err.message);
+      console.error("Unexpected mailer error:", err.message);
     });
 
     return res.status(201).json({
       success: true,
       id: createdId,
-      message: 'Thank you! An engineer will review your inquiry and reply within one business day.',
+      message:
+        "Thank you! An engineer will review your inquiry and reply within one business day.",
     });
   } catch (err) {
     return next(err);

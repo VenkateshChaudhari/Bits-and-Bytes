@@ -40,24 +40,6 @@ function formatEmail({ type, id, data = {} }) {
     };
   }
 
-  if (type === 'course') {
-    const course = data.course_name || 'General';
-    return {
-      subject: `New Course Request #${id} — ${course}`,
-      text: [
-        'A new course inquiry was submitted on Bits and Bytes Services.',
-        '',
-        `Request ID: #${id}`,
-        `Full Name: ${data.full_name || 'N/A'}`,
-        `Email: ${data.email || 'N/A'}`,
-        `Phone: ${data.phone || 'N/A'}`,
-        `Course Name: ${course}`,
-        `Preferred Mode: ${data.preferred_mode || 'N/A'}`,
-        `Message: ${data.message || 'N/A'}`,
-      ].join('\n'),
-    };
-  }
-
   const lines = Object.entries(data).map(([key, value]) => `${key}: ${value ?? 'N/A'}`);
   return {
     subject: `New ${type || 'Form'} Request #${id}`,

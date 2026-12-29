@@ -4,7 +4,6 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import pool from './db.js';
 import quotesRouter from './routes/quotes.js';
-import coursesRouter from './routes/courses.js';
 import applicationsRouter from './routes/applications.js';
 
 dotenv.config();
@@ -30,6 +29,7 @@ app.use(
       if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
         return callback(null, true);
       }
+      console.warn(`Blocked CORS origin: ${origin} (allowed: ${allowedOrigins.join(', ')})`);
       return callback(null, false);
     },
   })
@@ -58,7 +58,6 @@ app.get('/api/health', async (req, res) => {
 
 // Mount form API routes
 app.use('/api/quotes', quotesRouter);
-app.use('/api/courses', coursesRouter);
 app.use('/api/applications', applicationsRouter);
 
 // Centralized 404 handler for unknown routes

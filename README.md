@@ -13,7 +13,7 @@ Express API (backend/)
    │  → silent honeypot check → trim & validate fields
    ▼
 PostgreSQL (pg Pool, raw parameterized SQL $1..$n)
-   │  quote_requests  |  job_applications (resumes stored as BYTEA)  |  course_requests
+   │  quote_requests  |  job_applications (resumes stored as BYTEA)
    ▼
 JSON Response
       201 { success, id, message }   |   400/413/429/500 { error }
@@ -26,8 +26,7 @@ JSON Response
 ├── backend/
 │   ├── routes/
 │   │   ├── quotes.js       # POST /api/quotes (includes preferred_city)
-│   │   ├── applications.js # POST /api/applications (multipart resume upload, max 5 MB)
-│   │   └── courses.js      # POST /api/courses (kept for backward compatibility)
+│   │   └── applications.js # POST /api/applications (multipart resume upload, max 5 MB)
 │   ├── scripts/
 │   │   └── initDb.js       # Idempotent schema runner (npm run db:init)
 │   ├── utils/
@@ -67,7 +66,7 @@ createdb bits_and_bytes
 psql -d bits_and_bytes -f backend/schema.sql
 ```
 
-This creates three tables (`quote_requests`, `job_applications` with `resume_data BYTEA`, and `course_requests`) with `created_at DESC` indexes, and adds `preferred_city` to existing `quote_requests` tables.
+This creates two tables (`quote_requests` and `job_applications` with `resume_data BYTEA`) with `created_at DESC` indexes, adds `preferred_city` to existing `quote_requests` tables, and drops the unused legacy `course_requests` table.
 
 ## 2. Configure the Backend
 
@@ -142,24 +141,21 @@ curl -X POST http://localhost:5000/api/quotes \
   }'
 ```
 
-**Create a course request (`201`):**
+**Submit a careers application (`201`, multipart):**
 
 ```bash
-curl -X POST http://localhost:5000/api/courses \
-  -H "Content-Type: application/json" \
-  -d '{
-    "full_name": "Rohan Deshmukh",
-    "email": "rohan@example.com",
-    "phone": "+91 9876501234",
-    "course_name": "Full-Stack Web Development",
-    "preferred_mode": "Hybrid",
-    "message": "Interested in the weekend batch."
-  }'
+curl -X POST http://localhost:5000/api/applications \
+  -F "full_name=Rohan Deshmukh" \
+  -F "email=rohan@example.com" \
+  -F "phone=+91 9876501234" \
+  -F "position=Cloud Reliability Specialist (Chhatrapati Sambhajinagar)" \
+  -F "bio=Interested in the cloud role." \
+  -F "resume=@./sample-resume.pdf"
 ```
 
 **Viewing saved submissions:**
 
-Open your PostgreSQL client (e.g., `psql`) or **Railway → PostgreSQL → Data** tab to inspect `quote_requests` and `course_requests` (public `GET` listing routes were intentionally removed for privacy).
+Open your PostgreSQL client (e.g., `psql`) or **Railway → PostgreSQL → Data** tab to inspect `quote_requests` and `job_applications` (public `GET` listing routes were intentionally removed for privacy).
 
 **Test validation error (`400`):**
 

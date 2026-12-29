@@ -62,7 +62,8 @@ export default function ContactForm({
           message: data.error || 'Please check your details and try again.',
         });
       }
-    } catch {
+    } catch (err) {
+      console.error('Quote submission failed:', err);
       onAlert({
         variant: 'danger',
         title: 'Connection error',

@@ -20,20 +20,6 @@ ALTER TABLE quote_requests
 CREATE INDEX IF NOT EXISTS idx_quote_requests_created_at
   ON quote_requests (created_at DESC);
 
-CREATE TABLE IF NOT EXISTS course_requests (
-  id SERIAL PRIMARY KEY,
-  full_name VARCHAR(120) NOT NULL,
-  email VARCHAR(255) NOT NULL,
-  phone VARCHAR(30) NOT NULL,
-  course_name VARCHAR(120) NOT NULL,
-  preferred_mode VARCHAR(30) NOT NULL DEFAULT 'Online',
-  message TEXT,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS idx_course_requests_created_at
-  ON course_requests (created_at DESC);
-
 CREATE TABLE IF NOT EXISTS job_applications (
   id SERIAL PRIMARY KEY,
   full_name VARCHAR(120) NOT NULL,
@@ -50,3 +36,6 @@ CREATE TABLE IF NOT EXISTS job_applications (
 
 CREATE INDEX IF NOT EXISTS idx_job_applications_created_at
   ON job_applications (created_at DESC);
+
+-- Clean up legacy unused course_requests table if present
+DROP TABLE IF EXISTS course_requests;

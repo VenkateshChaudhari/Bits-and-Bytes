@@ -72,7 +72,8 @@ export default function ApplicationForm({
           message: data.error || 'Please check your details and try again.',
         });
       }
-    } catch {
+    } catch (err) {
+      console.error('Application submission failed:', err);
       onAlert({
         variant: 'danger',
         title: 'Connection error',
