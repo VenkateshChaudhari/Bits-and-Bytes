@@ -1,7 +1,7 @@
 export const projects = [
   {
     id: 'agri-export-platform',
-    icon: 'bi-leaf',
+    icon: 'bi-tree',
     sector: 'Agri Trade & Export',
     location: '',
     title: 'Fresh Produce Import–Export Platform',
