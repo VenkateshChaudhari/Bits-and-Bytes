@@ -14,18 +14,15 @@ export default function ContactSidebar({ onCityChange }) {
         </p>
 
         <div className="vstack gap-3 small">
-          <div>
-            <div className="bb-contact-label">CHHATRAPATI SAMBHAJINAGAR OFFICE</div>
-            <div className="text-white-90 lh-sm">
-              Shop No. 111, First Floor, BIZ SQUARE, Near Kamalnayan Bajaj Hospital, Gut No.58, Beed Bypass Road, Chhatrapati Sambhajinagar, Maharashtra 431010, India
+          {SITE_DATA.offices.map((office) => (
+            <div key={office.city}>
+              <div className="bb-contact-label">
+                {office.city.toUpperCase()}
+                {office.badge === 'HQ' ? ' (HQ)' : ''}
+              </div>
+              <div className="text-white-90 lh-sm">{office.address}</div>
             </div>
-          </div>
-          <div>
-            <div className="bb-contact-label">PUNE &amp; PCMC BRANCH</div>
-            <div className="text-white-90 lh-sm">
-              F-Wing, Goyal Garima, Keshav Nagar, Chinchwad Gaon, Pune, Maharashtra 411033, India
-            </div>
-          </div>
+          ))}
           <div>
             <div className="bb-contact-label">PHONE</div>
             <a

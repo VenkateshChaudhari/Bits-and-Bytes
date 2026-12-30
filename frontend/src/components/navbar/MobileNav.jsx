@@ -2,6 +2,53 @@ import { forwardRef } from 'react';
 import { NAV_LINKS, SITE_DATA } from '../../data/siteData';
 
 const MobileNav = forwardRef(function MobileNav({ onQuoteClick }, ref) {
+  const handleLinkClick = (e, href) => {
+    e.preventDefault();
+
+    const el = ref?.current;
+    const instance =
+      el && window.bootstrap?.Offcanvas
+        ? window.bootstrap.Offcanvas.getOrCreateInstance(el)
+        : null;
+
+    const target = document.querySelector(href);
+    const scrollToTarget = () => {
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    if (instance && el) {
+      el.addEventListener('hidden.bs.offcanvas', scrollToTarget, { once: true });
+      instance.hide();
+    } else {
+      scrollToTarget();
+    }
+  };
+
+  const handleQuote = (e) => {
+    e.preventDefault();
+
+    const el = ref?.current;
+    const instance =
+      el && window.bootstrap?.Offcanvas
+        ? window.bootstrap.Offcanvas.getOrCreateInstance(el)
+        : null;
+
+    const finish = () => {
+      onQuoteClick();
+      const target = document.getElementById('contact');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    if (instance && el) {
+      el.addEventListener('hidden.bs.offcanvas', finish, { once: true });
+      instance.hide();
+    } else {
+      finish();
+    }
+  };
+
   return (
     <div
       ref={ref}
@@ -22,24 +69,37 @@ const MobileNav = forwardRef(function MobileNav({ onQuoteClick }, ref) {
             {SITE_DATA.brand.shortName}
           </h5>
         </div>
-        <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close" />
+        <button
+          type="button"
+          className="btn-close"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        />
       </div>
 
       <div className="offcanvas-body d-flex flex-column justify-content-between">
         <div>
           <div className="list-group list-group-flush">
-            <a className="list-group-item list-group-item-action fw-medium" data-bs-dismiss="offcanvas" href="#home">
+            <a
+              className="list-group-item list-group-item-action fw-medium"
+              href="#home"
+              onClick={(e) => handleLinkClick(e, '#home')}
+            >
               Home
             </a>
-            <a className="list-group-item list-group-item-action fw-medium" data-bs-dismiss="offcanvas" href="#services">
+            <a
+              className="list-group-item list-group-item-action fw-medium"
+              href="#services"
+              onClick={(e) => handleLinkClick(e, '#services')}
+            >
               Services
             </a>
             {NAV_LINKS.slice(1).map((item) => (
               <a
                 key={item.href}
                 className="list-group-item list-group-item-action fw-medium"
-                data-bs-dismiss="offcanvas"
                 href={item.href}
+                onClick={(e) => handleLinkClick(e, item.href)}
               >
                 {item.label}
               </a>
@@ -64,9 +124,8 @@ const MobileNav = forwardRef(function MobileNav({ onQuoteClick }, ref) {
 
         <a
           className="btn btn-bb-primary rounded-pill mt-4 w-100"
-          data-bs-dismiss="offcanvas"
           href="#contact"
-          onClick={onQuoteClick}
+          onClick={handleQuote}
         >
           Get a Quote <i className="bi bi-arrow-right ms-1" />
         </a>
